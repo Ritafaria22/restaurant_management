@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kitchen Stock</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Kitchen Stock</h2>
+        <a href="{% url 'add_kitchen_stock' %}" class="btn btn-primary">+ Add Stock</a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Item Name</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stock in stocks %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>
+                        {% if stock.stock and stock.stock.item %}
+                            {{ stock.stock.item.name }}  <!-- Item exists -->
+                        {% else %}
+                            {{ stock.item_name }}  <!-- Fallback snapshot -->
+                        {% endif %}
+                    </td>
+                    <td>{{ stock.quantity }}</td>
+                    <td>
+                        <a href="{% url 'edit_kitchen_stock' stock.kitchen_stock_id %}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="{% url 'delete_kitchen_stock' stock.kitchen_stock_id %}" class="btn btn-sm btn-danger"
+                           onclick="return confirm('Are you sure you want to delete this record?');">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center">No kitchen stock records found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

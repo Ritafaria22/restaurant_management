@@ -1,0 +1,13 @@
+<link
+        rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+    />
+<h2>Are you sure you want to delete {{ user.username }}?</h2>
+<a href="{% url 'dashboard_redirect' %}" class="btn btn-primary">
+    Go to Dashboard
+</a>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'manage_staff' %}" class="btn btn-secondary">Cancel</a>
+</form>
